@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Эко-сортировка — Вход</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #e9f0e6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 440px;
+            padding: 2rem 1.8rem 2.2rem 1.8rem;
+            transition: all 0.2s ease;
+            border: 1px solid #ddebe0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #1e3a1e;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            color: #527a4a;
+            font-size: 0.85rem;
+            font-weight: 450;
+            margin-bottom: 1.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.4rem;
+            text-align: left;
+        }
+
+        .input-label {
+            font-weight: 550;
+            color: #1e3a1e;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .phone-input-wrapper, .password-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #fefefc;
+            border: 1.5px solid #cfdfc8;
+            border-radius: 1.2rem;
+            transition: all 0.2s;
+            padding: 0.1rem 0.1rem 0.1rem 0.9rem;
+        }
+
+        .phone-input-wrapper:focus-within, .password-input-wrapper:focus-within {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+            background: #ffffff;
+        }
+
+        .country-code {
+            font-weight: 500;
+            background: transparent;
+            padding: 0.7rem 0.5rem 0.7rem 0;
+            color: #2b4f2a;
+            font-size: 1rem;
+            border-right: 1px solid #d2e2cb;
+            padding-right: 0.7rem;
+            margin-right: 0.5rem;
+        }
+
+        #phone {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.85rem 0.5rem 0.85rem 0;
+            font-size: 1rem;
+            font-weight: 450;
+            color: #1d2c1a;
+            outline: none;
+            font-family: monospace;
+            letter-spacing: 0.2px;
+        }
+
+        #phone::placeholder {
+            color: #b1c9aa;
+            font-weight: 400;
+            font-size: 0.9rem;
+            font-family: system-ui;
+        }
+
+        #password {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.85rem 0.5rem 0.85rem 0;
+            font-size: 1rem;
+            font-weight: 450;
+            color: #1d2c1a;
+            outline: none;
+            font-family: system-ui;
+            letter-spacing: 0.2px;
+        }
+
+        #password::placeholder {
+            color: #b1c9aa;
+            font-weight: 400;
+            font-size: 0.9rem;
+            font-family: system-ui;
+        }
+
+        .toggle-password {
+            background: transparent;
+            border: none;
+            padding: 0 0.8rem;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #5a7a52;
+            transition: 0.2s;
+            border-radius: 2rem;
+        }
+
+        .toggle-password:hover {
+            color: #2b6e2f;
+        }
+
+        .helper-text {
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            margin-left: 0.5rem;
+            color: #627a59;
+        }
+
+        .captcha-checkbox-wrapper {
+            background: #f5faf2;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            margin: 0.5rem 0 0.8rem 0;
+            border: 1px solid #d4e2ce;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2a5328;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            accent-color: #2e7d32;
+        }
+
+        .robot-icon {
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .captcha-note {
+            font-size: 0.7rem;
+            color: #7b8f73;
+        }
+
+        /* Блок с кнопками — вертикальное расположение */
+        .buttons-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .btn-login, .btn-register {
+            width: 100%;
+            padding: 0.85rem 0.5rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+            border: none;
+            letter-spacing: 0.3px;
+        }
+
+        /* Кнопка Войти — насыщенный зелёный */
+        .btn-login {
+            background: #2b6e2f;
+            color: white;
+            box-shadow: 0 4px 10px rgba(33, 88, 33, 0.2);
+        }
+
+        .btn-login:hover {
+            background: #1f5822;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(33, 88, 33, 0.25);
+        }
+
+        .btn-login:active {
+            transform: translateY(1px);
+        }
+
+        /* Кнопка Зарегистрироваться — светлая, другой оттенок */
+        .btn-register {
+            background: #eef4ea;
+            color: #2c6e2f;
+            border: 1.5px solid #cde2c4;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-register:hover {
+            background: #e2f0db;
+            border-color: #b2d4a3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(80, 110, 70, 0.12);
+            color: #1f5522;
+        }
+
+        .btn-register:active {
+            transform: translateY(1px);
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .captcha-checkbox-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <img src="images/ptica.png" alt="логотип" style="max-width: 90px; margin-bottom: 0.5rem;">
+        <h1>Вход</h1>
+        <div class="subhead">Эко-сортировка</div>
+
+        <div class="input-group">
+            <div class="input-label">Номер телефона</div>
+            <div class="phone-input-wrapper">
+                <span class="country-code">+7</span>
+                <input type="tel" id="phone" name="phone" placeholder="___ ___ __ __" autocomplete="tel" inputmode="numeric" value="">
+            </div>
+            <div class="helper-text">
+                10 цифр после +7 (пример: 9123456789)
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-label">Пароль</div>
+            <div class="password-input-wrapper">
+                <input type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" value="">
+                <button type="button" class="toggle-password" id="togglePasswordBtn" tabindex="-1">👁️</button>
+            </div>
+            <div class="helper-text">
+                Минимум 4 символа
+            </div>
+        </div>
+
+        <div class="captcha-checkbox-wrapper">
+            <label class="checkbox-label">
+                <input type="checkbox" id="robotCheckbox">
+                <span>Я не робот</span>
+            </label>
+            <div class="captcha-note">
+                Подтвердите, что вы человек
+            </div>
+        </div>
+
+        <div class="buttons-stack">
+            <button class="btn-login" id="loginBtn">Войти</button>
+            <button class="btn-register" id="registerBtn">Зарегистрироваться</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const phoneInput = document.getElementById('phone');
+            const passwordInput = document.getElementById('password');
+            const robotCheckbox = document.getElementById('robotCheckbox');
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.textContent = type === 'password' ? '👁️' : '🙈';
+            });
+
+            function getRawDigits(value) {
+                return value.replace(/\D/g, '');
+            }
+
+            function formatPhoneDisplay(rawDigits) {
+                if (rawDigits.length === 0) return '';
+                let formatted = '';
+                if (rawDigits.length >= 1) {
+                    formatted += rawDigits.substring(0, 3);
+                }
+                if (rawDigits.length >= 4) {
+                    formatted += ' ' + rawDigits.substring(3, 6);
+                }
+                if (rawDigits.length >= 7) {
+                    formatted += ' ' + rawDigits.substring(6, 8);
+                }
+                if (rawDigits.length >= 9) {
+                    formatted += ' ' + rawDigits.substring(8, 10);
+                }
+                return formatted.trim();
+            }
+
+            let isFormatting = false;
+            phoneInput.addEventListener('input', function(e) {
+                if (isFormatting) return;
+                isFormatting = true;
+                
+                let raw = getRawDigits(phoneInput.value);
+                if (raw.length > 10) {
+                    raw = raw.slice(0, 10);
+                }
+                const formatted = formatPhoneDisplay(raw);
+                
+                const cursorPos = phoneInput.selectionStart;
+                const oldLength = phoneInput.value.length;
+                
+                phoneInput.value = formatted;
+                
+                let newCursorPos = cursorPos;
+                if (raw.length < 10 && cursorPos >= oldLength) {
+                    newCursorPos = formatted.length;
+                } else if (cursorPos > formatted.length) {
+                    newCursorPos = formatted.length;
+                } else {
+                    let rawBeforeCursor = getRawDigits(phoneInput.value.slice(0, cursorPos));
+                    let formattedBefore = formatPhoneDisplay(rawBeforeCursor);
+                    newCursorPos = formattedBefore.length;
+                    if (cursorPos > 0 && rawBeforeCursor.length === 0 && raw.length > 0) {
+                        newCursorPos = Math.min(3, formatted.length);
+                    }
+                }
+                
+                try {
+                    phoneInput.setSelectionRange(newCursorPos, newCursorPos);
+                } catch(e) {}
+                
+                isFormatting = false;
+            });
+
+            phoneInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' || e.key === 'Delete' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Tab' || e.key === 'Home' || e.key === 'End') {
+                    return;
+                }
+                if (!/^[\d]$/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+
+            phoneInput.addEventListener('beforeinput', function(e) {
+                if (e.inputType === 'insertText' && !/^\d$/.test(e.data)) {
+                    e.preventDefault();
+                }
+            });
+
+            function validatePhoneNumber() {
+                const rawDigits = getRawDigits(phoneInput.value);
+                if (rawDigits.length === 10) {
+                    return { valid: true, digits: rawDigits, fullNumber: `+7${rawDigits}` };
+                }
+                return { valid: false, digits: rawDigits };
+            }
+
+            function validatePassword() {
+                const pwd = passwordInput.value;
+                if (pwd.length >= 4) {
+                    return { valid: true, password: pwd };
+                }
+                return { valid: false, password: pwd };
+            }
+
+            function showError(message) {
+                alert(message);
+            }
+
+            function handleLogin() {
+                const phoneValidation = validatePhoneNumber();
+                const passwordValidation = validatePassword();
+                const isHuman = robotCheckbox.checked;
+                
+                if (!phoneValidation.valid) {
+                    const currentLen = phoneValidation.digits.length;
+                    let errorText = '';
+                    if (currentLen === 0) {
+                        errorText = 'Пожалуйста, введите номер телефона.';
+                    } else if (currentLen < 10) {
+                        errorText = `Неполный номер. Введите 10 цифр после +7 (сейчас ${currentLen} из 10).`;
+                    } else if (currentLen > 10) {
+                        errorText = 'Слишком много цифр. Максимум 10 цифр после кода страны.';
+                    } else {
+                        errorText = 'Некорректный номер. Должно быть 10 цифр.';
+                    }
+                    showError(errorText);
+                    return;
+                }
+                
+                if (!passwordValidation.valid) {
+                    if (passwordValidation.password.length === 0) {
+                        showError('Введите пароль.');
+                    } else {
+                        showError('Пароль должен содержать минимум 4 символа.');
+                    }
+                    return;
+                }
+                
+                if (!isHuman) {
+                    showError('Подтвердите, что вы не робот.');
+                    robotCheckbox.style.outline = '1px solid #d9534f';
+                    robotCheckbox.style.outlineOffset = '2px';
+                    setTimeout(() => {
+                        robotCheckbox.style.outline = '';
+                    }, 1000);
+                    return;
+                }
+                
+                const fullNumber = phoneValidation.fullNumber;
+                const userPassword = passwordValidation.password;
+                
+                alert(`Успешный вход!\nНомер: ${fullNumber}\nПароль: ${userPassword}`);
+                console.log(`Авторизация: номер ${fullNumber}, пароль: ${userPassword}, подтверждён человек`);
+                
+                phoneInput.value = '';
+                passwordInput.value = '';
+                robotCheckbox.checked = false;
+            }
+            
+            function handleRegister() {
+                // Переход на страницу регистрации (registration.html)
+                window.location.href = 'registration.html';
+            }
+            
+            loginBtn.addEventListener('click', handleLogin);
+            registerBtn.addEventListener('click', handleRegister);
+            
+            phoneInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleLogin();
+                }
+            });
+            
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleLogin();
+                }
+            });
+            
+            robotCheckbox.addEventListener('change', function() {
+                robotCheckbox.style.outline = '';
+            });
+            
+            phoneInput.value = '';
+            phoneInput.placeholder = "912 345 67 89";
+            passwordInput.value = '';
+            robotCheckbox.checked = false;
+        })();
+    </script>
+</body>
+</html>
